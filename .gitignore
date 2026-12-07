@@ -4,6 +4,7 @@ data/raw/*
 data/processed/*
 !data/processed/.gitkeep
 *.csv
+!results/metrics/*.csv
 *.csv.gz
 *.parquet
 *.pkl
