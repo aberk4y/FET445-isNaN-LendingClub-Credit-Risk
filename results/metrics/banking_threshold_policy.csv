@@ -1,0 +1,4 @@
+Bankacilik_Politikasi,Karar_Esigi,Yakalanan_Temerrut_Recall,Risk_Alarmi_Dogrulugu_Precision,F1_Skoru,Reddedilen_Basvuru_Orani
+Agresif Risk Yakalama (Optimize CV Eşiği),0.22,%63.06,%34.39,0.445,%36.61
+Dengeli Kredi Politikası,0.3,%41.76,%41.19,0.4147,%20.24
+Yüksek Kesinlik (Düşük Ret) Politikası,0.4,%21.68,%49.36,0.3013,%8.77

@@ -1,0 +1,6 @@
+Model,Test_PR_AUC,Test_ROC_AUC,CV_Threshold,Test_Recall,Test_Precision,Test_F1_Score
+DummyClassifier (Alt Sınır),0.1996,0.5,0.5,0.0,0.0,0.0
+LogisticRegression (Path A),0.3734,0.7129,0.5124,0.62,0.3299,0.4307
+XGBoost_Tuned (Path B — Emrullah),0.3969,0.7269,0.2195,0.6308,0.3415,0.4431
+LightGBM_Tuned (Path A — Berkay),0.4013,0.7294,0.22,0.6294,0.3445,0.4453
+Team_Ensemble (0.55 LGBM + 0.45 XGB),0.4003,0.7289,0.22,0.6306,0.3439,0.445
