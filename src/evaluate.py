@@ -139,3 +139,27 @@ def load_params(name):
     """Kaydedilmiş hiperparametreleri okur (Notebook 5 elle kopyalamadan buradan alır)."""
     with open(C.PARAMS_DIR / f"{name}.json", encoding="utf-8") as f:
         return json.load(f)
+
+
+
+def scale_to_full(params, frac=C.TUNE_SAMPLE_FRAC):
+    """Ayar örnekleminde bulunan, örneklem büyüklüğüne bağlı hiperparametreleri tam eğitim kümesine aktarır.
+
+    Ayar katları tam eğitim katlarının `frac` katı büyüklüğündedir. Kaybı satırlar üzerinden TOPLAYAN
+    amaç fonksiyonlarında aynı düzenlileştirme / yaprak büyüklüğü etkisini korumak için:
+      * C (LogisticRegression, L1/L2)                    -> C x frac
+      * min_samples_leaf, min_child_samples (satır sayısı) -> / frac
+      * min_child_weight, l2_regularization, reg_alpha, reg_lambda (toplam tabanlı) -> / frac
+    Diğer parametreler (derinlik, öğrenme oranı, ağaç sayısı, örnekleme oranları, ccp_alpha) değişmez.
+    """
+    out = {}
+    for key, value in params.items():
+        name = key.split("__")[-1]
+        if name == "C":
+            value = value * frac
+        elif name in ("min_samples_leaf", "min_child_samples"):
+            value = int(round(value / frac))
+        elif name in ("min_child_weight", "l2_regularization", "reg_alpha", "reg_lambda"):
+            value = value / frac
+        out[key] = value
+    return out
