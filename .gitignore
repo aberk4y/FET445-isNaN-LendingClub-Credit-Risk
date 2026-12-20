@@ -1,20 +1,29 @@
-# Büyük veri ve model çıktıları (klasör yapısını koru)
+# ---- Veri (büyük dosyalar repoya girmez, klasör yapısı .gitkeep ile korunur) ----
 data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
-*.csv
-!results/metrics/*.csv
 *.csv.gz
 *.parquet
+
+# ---- Model çıktıları ----
+# OOF tahminleri büyük olduğu için yerelde kalır
+results/oof_predictions/*
+!results/oof_predictions/.gitkeep
+# Metrik tabloları (küçük CSV) ve best_params JSON dosyaları repoya girer
+*.csv
+!results/metrics/*.csv
 *.pkl
 *.joblib
 
-# Python ve Jupyter geçici dosyaları
+# ---- Python / Jupyter / Editör ----
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .venv/
 venv/
 .env
+.vscode/
+.idea/
 .DS_Store
+Thumbs.db
