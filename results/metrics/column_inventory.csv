@@ -1,0 +1,152 @@
+sutun,rol,gerekce
+id,dışarıda: kimlik/metin,öngörü gücü yok veya serbest metin
+member_id,dışarıda: kimlik/metin,öngörü gücü yok veya serbest metin
+loan_amnt,öznitelik,başvuru anında bilinir
+funded_amnt,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+funded_amnt_inv,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+term,öznitelik,başvuru anında bilinir
+int_rate,öznitelik,başvuru anında bilinir
+installment,öznitelik,başvuru anında bilinir
+grade,dışarıda: tekrar/etik,sub_grade'in ilk harfi; bilgi tamamen tekrar ediyor
+sub_grade,öznitelik,başvuru anında bilinir
+emp_title,dışarıda: kimlik/metin,öngörü gücü yok veya serbest metin
+emp_length,öznitelik,başvuru anında bilinir
+home_ownership,öznitelik,başvuru anında bilinir
+annual_inc,öznitelik,başvuru anında bilinir
+verification_status,öznitelik,başvuru anında bilinir
+issue_d,yardımcı (öznitelik değil),kredi yaşı hesabı ve zaman analizi için
+loan_status,hedef,loan_status -> target (1 = Charged Off)
+pymnt_plan,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+url,dışarıda: kimlik/metin,öngörü gücü yok veya serbest metin
+desc,dışarıda: kimlik/metin,öngörü gücü yok veya serbest metin
+purpose,öznitelik,başvuru anında bilinir
+title,dışarıda: kimlik/metin,öngörü gücü yok veya serbest metin
+zip_code,dışarıda: tekrar/etik,~900 kategori + demografik vekil (proxy) riski; bölge bilgisi addr_state'te var
+addr_state,öznitelik,başvuru anında bilinir
+dti,öznitelik,başvuru anında bilinir
+delinq_2yrs,öznitelik,başvuru anında bilinir
+earliest_cr_line,öznitelik,başvuru anında bilinir
+fico_range_low,öznitelik,başvuru anında bilinir
+fico_range_high,öznitelik,başvuru anında bilinir
+inq_last_6mths,öznitelik,başvuru anında bilinir
+mths_since_last_delinq,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+mths_since_last_record,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+open_acc,öznitelik,başvuru anında bilinir
+pub_rec,öznitelik,başvuru anında bilinir
+revol_bal,öznitelik,başvuru anında bilinir
+revol_util,öznitelik,başvuru anında bilinir
+total_acc,öznitelik,başvuru anında bilinir
+initial_list_status,öznitelik,başvuru anında bilinir
+out_prncp,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+out_prncp_inv,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+total_pymnt,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+total_pymnt_inv,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+total_rec_prncp,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+total_rec_int,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+total_rec_late_fee,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+recoveries,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+collection_recovery_fee,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+last_pymnt_d,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+last_pymnt_amnt,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+next_pymnt_d,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+last_credit_pull_d,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+last_fico_range_high,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+last_fico_range_low,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+collections_12_mths_ex_med,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+mths_since_last_major_derog,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+policy_code,dışarıda: tekrar/etik,sabit değer (policy_code)
+application_type,öznitelik,başvuru anında bilinir
+annual_inc_joint,dışarıda: ortak başvuru,yalnızca ortak başvurularda dolu
+dti_joint,dışarıda: ortak başvuru,yalnızca ortak başvurularda dolu
+verification_status_joint,dışarıda: ortak başvuru,yalnızca ortak başvurularda dolu
+acc_now_delinq,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+tot_coll_amt,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+tot_cur_bal,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+open_acc_6m,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+open_act_il,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+open_il_12m,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+open_il_24m,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+mths_since_rcnt_il,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+total_bal_il,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+il_util,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+open_rv_12m,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+open_rv_24m,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+max_bal_bc,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+all_util,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+total_rev_hi_lim,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+inq_fi,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+total_cu_tl,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+inq_last_12m,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+acc_open_past_24mths,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+avg_cur_bal,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+bc_open_to_buy,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+bc_util,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+chargeoff_within_12_mths,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+delinq_amnt,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+mo_sin_old_il_acct,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+mo_sin_old_rev_tl_op,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+mo_sin_rcnt_rev_tl_op,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+mo_sin_rcnt_tl,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+mort_acc,öznitelik,başvuru anında bilinir
+mths_since_recent_bc,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+mths_since_recent_bc_dlq,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+mths_since_recent_inq,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+mths_since_recent_revol_delinq,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+num_accts_ever_120_pd,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+num_actv_bc_tl,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+num_actv_rev_tl,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+num_bc_sats,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+num_bc_tl,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+num_il_tl,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+num_op_rev_tl,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+num_rev_accts,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+num_rev_tl_bal_gt_0,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+num_sats,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+num_tl_120dpd_2m,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+num_tl_30dpd,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+num_tl_90g_dpd_24m,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+num_tl_op_past_12m,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+pct_tl_nvr_dlq,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+percent_bc_gt_75,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+pub_rec_bankruptcies,öznitelik,başvuru anında bilinir
+tax_liens,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+tot_hi_cred_lim,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+total_bal_ex_mort,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+total_bc_limit,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+total_il_high_credit_limit,dışarıda: kapsam dışı,başvuru anında bilinir ama proje kapsamı dışında
+revol_bal_joint,dışarıda: ortak başvuru,yalnızca ortak başvurularda dolu
+sec_app_fico_range_low,dışarıda: ortak başvuru,yalnızca ortak başvurularda dolu
+sec_app_fico_range_high,dışarıda: ortak başvuru,yalnızca ortak başvurularda dolu
+sec_app_earliest_cr_line,dışarıda: ortak başvuru,yalnızca ortak başvurularda dolu
+sec_app_inq_last_6mths,dışarıda: ortak başvuru,yalnızca ortak başvurularda dolu
+sec_app_mort_acc,dışarıda: ortak başvuru,yalnızca ortak başvurularda dolu
+sec_app_open_acc,dışarıda: ortak başvuru,yalnızca ortak başvurularda dolu
+sec_app_revol_util,dışarıda: ortak başvuru,yalnızca ortak başvurularda dolu
+sec_app_open_act_il,dışarıda: ortak başvuru,yalnızca ortak başvurularda dolu
+sec_app_num_rev_accts,dışarıda: ortak başvuru,yalnızca ortak başvurularda dolu
+sec_app_chargeoff_within_12_mths,dışarıda: ortak başvuru,yalnızca ortak başvurularda dolu
+sec_app_collections_12_mths_ex_med,dışarıda: ortak başvuru,yalnızca ortak başvurularda dolu
+sec_app_mths_since_last_major_derog,dışarıda: ortak başvuru,yalnızca ortak başvurularda dolu
+hardship_flag,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+hardship_type,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+hardship_reason,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+hardship_status,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+deferral_term,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+hardship_amount,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+hardship_start_date,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+hardship_end_date,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+payment_plan_start_date,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+hardship_length,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+hardship_dpd,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+hardship_loan_status,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+orig_projected_additional_accrued_interest,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+hardship_payoff_balance_amount,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+hardship_last_payment_amount,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+disbursement_method,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+debt_settlement_flag,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+debt_settlement_flag_date,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+settlement_status,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+settlement_date,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+settlement_amount,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+settlement_percentage,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
+settlement_term,dışarıda: sızıntı,kredi onayından / ödemeden sonra oluşur
