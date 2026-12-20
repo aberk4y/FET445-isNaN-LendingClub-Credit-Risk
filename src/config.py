@@ -98,3 +98,11 @@ EMP_LENGTH_MAP = {
     "5 years": 5, "6 years": 6, "7 years": 7, "8 years": 8, "9 years": 9,
     "10+ years": 10,
 }
+
+
+# ---------------------------------------------------------------------------
+# 7. Model notebook'ları (Adım 5)
+# ---------------------------------------------------------------------------
+TUNE_SAMPLE_FRAC = 0.25    # hiperparametre araması için eğitimden alınan katmanlı alt örneklem
+N_ITER_SEARCH = 25         # RandomizedSearchCV deneme sayısı (topluluk modelleri)
+CACHE_DIR = PROCESSED_DIR / "pipeline_cache"   # Pipeline ön işleme önbelleği (git dışı)
