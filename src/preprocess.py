@@ -11,6 +11,11 @@ yalnızca eğitim katlarında öğrenilir.
 """
 import numpy as np
 import pandas as pd
+from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import MissingIndicator, SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, RobustScaler
 
 from src import config as C
 
@@ -125,3 +130,99 @@ def optimize_memory(df):
     for col in C.NOMINAL_FEATURES:
         df[col] = df[col].astype("category")
     return df[C.ALL_FEATURES + C.META_COLS + [C.TARGET_COL]]
+
+
+# ===========================================================================
+# BÖLÜM B — Pipeline içinde (her CV katında) öğrenilen dönüşümler
+# ===========================================================================
+# EDA (Notebook 2) kararlarına göre sütun grupları
+LOG_COLS = ["annual_inc", "revol_bal"]                                   # kırp + log1p
+COUNT_COLS = ["delinq_2yrs", "inq_last_6mths", "open_acc", "pub_rec",
+              "total_acc", "mort_acc", "pub_rec_bankruptcies"]           # sayım: dönüşüm yok
+MISSING_INDICATOR_COLS = ["emp_length_num", "mort_acc"]                  # eksikliği bilgi taşıyanlar
+RARE_CATEGORY_MIN_COUNT = 1000                                           # bundan seyrek kategoriler "nadir"de birleşir
+
+
+class QuantileClipper(BaseEstimator, TransformerMixin):
+    """Her sütunu, EĞİTİM verisinde öğrendiği alt/üst yüzdelik dilimlere kırpar.
+
+    Sınırlar fit() sırasında yalnızca o anki eğitim katından öğrenilir;
+    doğrulama/test verisine aynı sınırlar uygulanır (sızıntı yok).
+    """
+
+    def __init__(self, lower=0.01, upper=0.99):
+        self.lower = lower
+        self.upper = upper
+
+    def fit(self, X, y=None):
+        X = np.asarray(X, dtype=float)
+        self.lower_ = np.nanquantile(X, self.lower, axis=0)
+        self.upper_ = np.nanquantile(X, self.upper, axis=0)
+        self.n_features_in_ = X.shape[1]
+        return self
+
+    def transform(self, X):
+        return np.clip(np.asarray(X, dtype=float), self.lower_, self.upper_)
+
+    def get_feature_names_out(self, input_features=None):
+        return np.asarray(input_features, dtype=object)
+
+
+def _feature_groups(features):
+    """Verilen öznitelik listesini dönüşüm gruplarına ayırır."""
+    numeric_all = [c for c in features if c in C.NUMERIC_FEATURES + C.ENGINEERED_FEATURES]
+    return {
+        "log": [c for c in numeric_all if c in LOG_COLS],
+        "count": [c for c in numeric_all if c in COUNT_COLS],
+        "cont": [c for c in numeric_all if c not in LOG_COLS + COUNT_COLS],
+        "ord": [c for c in features if c in C.ORDINAL_FEATURES],
+        "bin": [c for c in features if c in C.BINARY_FEATURES],
+        "nom": [c for c in features if c in C.NOMINAL_FEATURES],
+        "miss": [c for c in features if c in MISSING_INDICATOR_COLS],
+    }
+
+
+def _to_float32(X):
+    return np.asarray(X, dtype=np.float32)
+
+
+def build_preprocessor(kind="linear", features=None):
+    """Ortak ön işleme adımını kurar (her CV katında yeniden fit edilir).
+
+    kind="linear": doğrusal / olasılık tabanlı modeller için
+        medyan doldurma -> %1–%99 kırpma -> (log1p) -> RobustScaler, nominallere one-hot.
+    kind="tree": ağaç tabanlı modeller için
+        yalnızca medyan doldurma ve one-hot; kırpma/log/ölçekleme yok (ağaçlar sıralamaya bakar).
+    Her iki türde de emp_length_num ve mort_acc için "eksik mi?" göstergesi eklenir.
+    features: kullanılacak öznitelikler (varsayılan: C.ALL_FEATURES; ablasyon için C.BASE_FEATURES).
+    """
+    g = _feature_groups(features if features is not None else C.ALL_FEATURES)
+    if kind == "linear":
+        log_pipe = Pipeline([("imp", SimpleImputer(strategy="median")), ("clip", QuantileClipper()),
+                             ("log", FunctionTransformer(np.log1p, feature_names_out="one-to-one")),
+                             ("scale", RobustScaler())])
+        cont_pipe = Pipeline([("imp", SimpleImputer(strategy="median")), ("clip", QuantileClipper()),
+                              ("scale", RobustScaler())])
+        count_pipe = Pipeline([("imp", SimpleImputer(strategy="median")), ("scale", RobustScaler())])
+        ord_pipe = Pipeline([("imp", SimpleImputer(strategy="median")), ("scale", RobustScaler())])
+    elif kind == "tree":
+        log_pipe = cont_pipe = count_pipe = ord_pipe = SimpleImputer(strategy="median")
+    else:
+        raise ValueError("kind 'linear' veya 'tree' olmalı")
+
+    onehot = OneHotEncoder(handle_unknown="infrequent_if_exist", min_frequency=RARE_CATEGORY_MIN_COUNT,
+                           sparse_output=False, dtype=np.float32)
+    blocks = [
+        ("log", log_pipe, g["log"]),
+        ("cont", cont_pipe, g["cont"]),
+        ("count", count_pipe, g["count"]),
+        ("ord", ord_pipe, g["ord"]),
+        ("bin", "passthrough", g["bin"]),
+        ("nom", onehot, g["nom"]),
+        ("miss", MissingIndicator(features="all"), g["miss"]),
+    ]
+    blocks = [b for b in blocks if b[2]]          # boş grupları atla (ör. ablasyonda)
+    columns = ColumnTransformer(blocks, verbose_feature_names_out=True, sparse_threshold=0)
+    # Çıktıyı float32'ye çevir: 1 milyon satırda bellek kullanımını yarıya indirir
+    return Pipeline([("columns", columns),
+                     ("float32", FunctionTransformer(_to_float32, feature_names_out="one-to-one"))])
