@@ -1,0 +1,20 @@
+,secildigi_kat_sayisi,LR_katsayisi_son_kat
+log__revol_bal,5,-0.08803144583075853
+cont__dti,5,0.21622357597777941
+nom__purpose_credit_card,5,-0.15704166329649225
+nom__verification_status_Not Verified,5,-0.11502649065782039
+nom__home_ownership_MORTGAGE,5,-0.21711268777948967
+bin__initial_list_w,5,0.10234783474525572
+bin__term_60,5,0.5163873061988965
+ord__sub_grade_num,5,0.5819284134590393
+count__mort_acc,5,-0.15000373177484522
+count__total_acc,5,-0.12456415748574914
+count__open_acc,5,0.1393408751409839
+count__inq_last_6mths,5,0.08286488088460475
+count__delinq_2yrs,5,0.031095088914285925
+cont__loan_to_income,5,0.20657665387328575
+cont__fico_mean,5,-0.26655386837203676
+miss__missingindicator_emp_length_num,5,0.44783121326991926
+nom__purpose_debt_consolidation,2,-0.0965096539605805
+count__pub_rec,1,0.024210840394057694
+cont__revol_bal_to_income,1,
