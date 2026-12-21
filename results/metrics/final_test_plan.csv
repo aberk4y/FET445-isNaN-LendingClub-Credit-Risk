@@ -6,7 +6,7 @@ LogReg (tuned),Path A (L1),0.507880004108547,False
 GaussianNB,All,0.468508923693312,False
 GaussianNB,Path A (L1),0.172501675221088,False
 RandomForest (default),Path A (L1),0.21,False
-RandomForest (tuned),Path A (L1),0.5197878838283073,False
+RandomForest (tuned),Path A (L1),0.5197878838283072,False
 LightGBM (default),Path A (L1),0.5288183576201212,False
 LightGBM (tuned),Path A (L1),0.5326607835330005,False
 LightGBM (tuned),All,0.5372585849497954,False
