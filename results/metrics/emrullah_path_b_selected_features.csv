@@ -1,0 +1,31 @@
+,secildigi_kat_sayisi,ANOVA_F_ortalama
+ord__sub_grade_num,5,66493.78624657779
+cont__int_rate,5,62279.47247552802
+bin__term_60,5,27607.598772379562
+cont__loan_to_income,5,17006.40608277471
+cont__fico_mean,5,15139.958199946643
+cont__installment_to_income,5,12997.722823824688
+cont__dti,5,10147.36005780726
+nom__verification_status_Not Verified,5,6622.823169725979
+count__mort_acc,5,4564.0279872742885
+nom__home_ownership_MORTGAGE,5,4040.25096973743
+log__annual_inc,5,3913.596295776414
+nom__home_ownership_RENT,5,3768.8734036572896
+nom__verification_status_Verified,5,3738.3637968068715
+cont__loan_amnt,5,3728.6868783265077
+count__inq_last_6mths,5,3676.0077555098505
+cont__revol_util,5,3064.798479505909
+cont__installment,5,2246.337203369593
+miss__missingindicator_emp_length_num,5,1612.9602896253743
+nom__purpose_credit_card,5,1410.7260923602948
+nom__purpose_debt_consolidation,5,1041.43565347746
+cont__credit_history_years,5,1019.4406839754863
+cont__revol_bal_to_income,5,738.7633851035287
+count__open_acc,5,659.343135988873
+count__pub_rec,5,598.0041202423008
+nom__purpose_small_business,5,582.5280124936417
+miss__missingindicator_mort_acc,5,582.383625388491
+count__pub_rec_bankruptcies,5,563.9208878694828
+nom__verification_status_Source Verified,5,339.4432661369972
+count__delinq_2yrs,5,338.39767727916916
+nom__addr_state_CO,5,256.3946485352296

@@ -1,0 +1,10 @@
+{
+  "model__colsample_bytree": 0.7956488938538635,
+  "model__learning_rate": 0.03764885638233941,
+  "model__max_depth": 5,
+  "model__min_child_weight": 25.371081755433362,
+  "model__n_estimators": 661,
+  "model__reg_alpha": 9.9475307058453,
+  "model__reg_lambda": 9.649632846941401,
+  "model__subsample": 0.6943939678995823
+}
