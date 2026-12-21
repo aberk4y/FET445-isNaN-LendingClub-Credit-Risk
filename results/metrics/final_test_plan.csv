@@ -1,0 +1,26 @@
+model,oznitelik_alt_kumesi,esik,sampiyon
+Dummy (most_frequent),All,0.5,False
+LogReg (C=1),All,0.5040466536715333,False
+LogReg (C=1),Path A (L1),0.5078835751852003,False
+LogReg (tuned),Path A (L1),0.507880004108547,False
+GaussianNB,All,0.468508923693312,False
+GaussianNB,Path A (L1),0.172501675221088,False
+RandomForest (default),Path A (L1),0.21,False
+RandomForest (tuned),Path A (L1),0.5197878838283073,False
+LightGBM (default),Path A (L1),0.5288183576201212,False
+LightGBM (tuned),Path A (L1),0.5326607835330005,False
+LightGBM (tuned),All,0.5372585849497954,False
+LogReg (tuned),Path A - oranlar (ablasyon),0.5046412891556272,False
+LightGBM (tuned),All - oranlar (ablasyon),0.532421973857952,False
+DecisionTree (default),Path B (KBest),0.0,False
+DecisionTree (tuned),Path B (KBest),0.5213691786551704,False
+Lasso-LogReg (tuned),All,0.5085885652770079,False
+Lasso-LogReg (tuned),Path B (KBest),0.508919084550479,False
+HistGB (default),Path B (KBest),0.5290495399981204,False
+HistGB (tuned),Path B (KBest),0.5297943383440863,False
+XGBoost (default),Path B (KBest),0.5223368406295776,False
+XGBoost (tuned),Path B (KBest),0.5286790728569031,False
+XGBoost (tuned),All,0.5314684510231018,True
+Lasso-LogReg (tuned),Path B - oranlar (ablasyon),0.5045114315225201,False
+XGBoost (tuned),All - oranlar (ablasyon),0.543569803237915,False
+Voting (LightGBM + XGBoost),All,0.5329269443209197,False
