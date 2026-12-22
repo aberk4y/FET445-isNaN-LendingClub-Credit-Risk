@@ -6,14 +6,17 @@
 
 ## Teslimler
 
-| Teslim | Bağlantı |
+| Teslim | Berkay Aras | Emrullah Yıldız |
+|---|---|---|
+| 📄 Proje raporu (PDF) | [Rapor](docs/report/BerkayAras_23040301055_isNaN_FET445_ProjectReport.pdf) | [Rapor](docs/report/EmrullahYildiz_23040301101_isNaN_FET445_ProjectReport.pdf) |
+| 🖼️ Sunum slaytları (PDF) | [Slaytlar](docs/presentation/BerkayAras_23040301055_isNaN_FET445_Presentation.pdf) | [Slaytlar](docs/presentation/EmrullahYildiz_23040301101_isNaN_FET445_Presentation.pdf) |
+| 🗂️ Sunum slaytları (PPTX) | [PPTX](docs/presentation/BerkayAras_23040301055_isNaN_FET445_Presentation.pptx) | [PPTX](docs/presentation/EmrullahYildiz_23040301101_isNaN_FET445_Presentation.pptx) |
+| 📝 Proje önerisi (PDF) | [Öneri](docs/proposal/BerkayAras_23040301055_isNaN_FET445_ProjectOutline.pdf) | [Öneri](docs/proposal/EmrullahYildiz_23040301101_isNaN_FET445_ProjectOutline.pdf) |
+
+| Ortak | Bağlantı |
 |---|---|
-| 📄 Proje raporu (PDF) | [BerkayAras_23040301055_isNaN_FET445_ProjectReport.pdf](docs/report/BerkayAras_23040301055_isNaN_FET445_ProjectReport.pdf) |
 | ▶️ Sunum videosu (YouTube) | [https://youtu.be/_M7bp9DzmEE](https://youtu.be/_M7bp9DzmEE) |
 | 🎬 Sunum videosu (MP4) | [BerkayAras_23040301055_isNaN_FET445_Presentation.mp4](docs/presentation/BerkayAras_23040301055_isNaN_FET445_Presentation.mp4) |
-| 🖼️ Sunum slaytları (PDF) | [BerkayAras_23040301055_isNaN_FET445_Presentation.pdf](docs/presentation/BerkayAras_23040301055_isNaN_FET445_Presentation.pdf) |
-| 🗂️ Sunum slaytları (PPTX) | [BerkayAras_23040301055_isNaN_FET445_Presentation.pptx](docs/presentation/BerkayAras_23040301055_isNaN_FET445_Presentation.pptx) |
-| 📝 Proje önerisi | [BerkayAras_23040301055_isNaN_FET445_ProjectOutline.pdf](docs/proposal/BerkayAras_23040301055_isNaN_FET445_ProjectOutline.pdf) |
 | 📚 Veri sözlüğü | [docs/data_dictionary.md](docs/data_dictionary.md) |
 | 💻 Notebook'lar | [notebooks/](notebooks/) |
 
@@ -61,9 +64,9 @@ Tüm sonuçlar `results/metrics/`, tüm grafikler `results/figures/` (Şekil 1�
 │   ├── raw/                 # ham veri (git dışı, aşağıya bakın)
 │   └── processed/           # train/test parquet ve test tahminleri (git dışı, Notebook 1 ve 5 üretir)
 ├── docs/
-│   ├── report/              # proje raporu (PDF)
-│   ├── presentation/        # sunum videosu (MP4) ve slaytlar (PDF, PPTX)
-│   ├── proposal/            # proje önerisi
+│   ├── report/              # iki üyenin adıyla proje raporu (PDF)
+│   ├── presentation/        # sunum videosu (MP4) ve iki üyenin slaytları (PDF, PPTX)
+│   ├── proposal/            # iki üyenin adıyla proje önerisi (PDF)
 │   └── data_dictionary.md   # veri sözlüğü
 ├── notebooks/               # 6 notebook (aşağıdaki sırayla çalıştırılır)
 ├── results/
