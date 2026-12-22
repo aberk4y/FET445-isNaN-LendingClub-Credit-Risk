@@ -2,7 +2,7 @@
 
 **Ekip:** isNaN  
 **Üyeler:** Berkay Aras (23040301055) · Emrullah Yıldız (23040301101)  
-**Ders yürütücüsü:** Dr. Yıldız Karadayı · İstanbul Topkapı Üniversitesi
+**Öğretim Üyesi:** Dr. Yıldız Karadayı · İstanbul Topkapı Üniversitesi
 
 ## Teslimler
 
