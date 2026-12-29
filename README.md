@@ -19,6 +19,7 @@
 | 🎬 Sunum videosu (MP4) | [BerkayAras_23040301055_isNaN_FET445_Presentation.mp4](docs/presentation/BerkayAras_23040301055_isNaN_FET445_Presentation.mp4) |
 | 📚 Veri sözlüğü | [docs/data_dictionary.md](docs/data_dictionary.md) |
 | 💻 Notebook'lar | [notebooks/](notebooks/) |
+| 💾 Veri seti (ham, ~393 MB) | [accepted_2007_to_2018Q4.csv.gz](https://github.com/aberk4y/FET445-isNaN-LendingClub-Credit-Risk/releases/download/v1.0/accepted_2007_to_2018Q4.csv.gz) · [v1.0 sürümü](https://github.com/aberk4y/FET445-isNaN-LendingClub-Credit-Risk/releases/tag/v1.0) |
 
 ## Araştırma sorusu
 > Başvuru anındaki finansal profil ve kredi koşullarına göre hangi bireysel kredi başvuru sahiplerinin temerrüt riski yüksektir?
@@ -61,7 +62,7 @@ Tüm sonuçlar `results/metrics/`, tüm grafikler `results/figures/` (Şekil 1�
 ## Depo yapısı
 ```
 ├── data/
-│   ├── raw/                 # ham veri (git dışı, aşağıya bakın)
+│   ├── raw/                 # ham veri (git dışı, v1.0 sürümünden indirilir)
 │   └── processed/           # train/test parquet ve test tahminleri (git dışı, Notebook 1 ve 5 üretir)
 ├── docs/
 │   ├── report/              # iki üyenin adıyla proje raporu (PDF)
@@ -103,9 +104,11 @@ pip install -r requirements.txt
 ```
 Python 3.10 ile test edildi. GPU gerekmez.
 
-**Veri:** Kaggle "Lending Club Loan Data" (`wordsforthewise/lending-club`) veri setindeki
-`accepted_2007_to_2018Q4.csv.gz` dosyasını indirip `data/raw/` klasörüne koyun (yaklaşık 390 MB, git'e eklenmez).
-Ardından notebook'ları 1'den 6'ya kadar sırayla çalıştırın. Tüm tohum değerleri `src/config.py` içinde sabit.
+**Veri:** Ham veri dosyası yaklaşık 393 MB olduğu ve GitHub'ın 100 MB'lık dosya sınırını aştığı için depoya değil, [v1.0 sürümüne](https://github.com/aberk4y/FET445-isNaN-LendingClub-Credit-Risk/releases/tag/v1.0) eklendi.
+Dosyanın kaynağı Kaggle'daki "All Lending Club loan data" (`wordsforthewise/lending-club`, CC0) veri setidir.
+
+1. [`accepted_2007_to_2018Q4.csv.gz`](https://github.com/aberk4y/FET445-isNaN-LendingClub-Credit-Risk/releases/download/v1.0/accepted_2007_to_2018Q4.csv.gz) dosyasını indirin ve adını değiştirmeden `data/raw/` klasörüne koyun.
+2. Notebook'ları 1'den 6'ya kadar sırayla çalıştırın. Tüm tohum değerleri `src/config.py` içinde sabit.
 
 ## Sınırlılıklar
 - Veride yalnızca onaylanmış krediler var. Reddedilen başvuruların sonucu bilinmiyor (seçim yanlılığı).
